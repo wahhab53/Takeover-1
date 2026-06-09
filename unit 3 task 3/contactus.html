@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – Takeover Sports</title>
+  <link rel="stylesheet" href="mystyle.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <img src="css/images/Takeover logo.png.png" class="logo" alt="Takeover Logo">
+    <nav>
+      <ul>
+        <li><a href="homepage.html">Home</a></li>
+        <li><a href="news.html">Main News</a></li>
+        <li><a href="gallerypage.html">Gallery</a></li>
+        <li><a href="contactus.html" class="nav-active">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="contact-hero">
+    <div class="contact-hero__inner">
+      <span class="contact-hero__label">Get In Touch</span>
+      <h1 class="contact-hero__title">Contact <span class="accent">Us</span></h1>
+      <p class="contact-hero__sub">Have a question or suggestion? Send us a message below.</p>
+    </div>
+  </section>
+
+  <!-- FORM SECTION -->
+  <section class="contact-section">
+    <div class="contact-card">
+
+      <!-- THE FORM -->
+      <form id="contact-form" novalidate>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="e.g. Jordan Smith" required>
+          </div>
+          <div class="field-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="you@email.com" required>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="What's this about?" required>
+        </div>
+
+        <div class="field-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" rows="6" placeholder="Write your message here..." required></textarea>
+        </div>
+
+        <div class="gdpr-row">
+          <input type="checkbox" id="gdpr" required>
+          <label for="gdpr">I agree to my data being stored and used to respond to my enquiry. Read our <a href="#">Privacy Policy</a>.</label>
+        </div>
+
+        <div id="error-msg" class="error-msg" style="display:none;">Please fill in all fields and tick the GDPR box.</div>
+
+        <button type="submit">
+          <span>Send Message</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+      </form>
+
+      <!-- THANK YOU STATE — outside the form, same as friend's code -->
+      <div id="confirmation-section" style="display:none;" role="alert" aria-live="polite">
+        <div class="confirm-icon">✓</div>
+        <h2>Message Sent!</h2>
+        <p>Thank you for contacting Takeover Sports. Your message has been received and a member of our team will respond as soon as possible.</p>
+        <a href="homepage.html" class="confirm-btn">Back to Home</a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>Follow us on social media</p>
+    <p>Privacy Policy | Terms</p>
+    <p>© 2026 Takeover Sports</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const confirmSection = document.getElementById('confirmation-section');
+    const errorEl = document.getElementById('error-msg');
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name    = document.getElementById('name').value.trim();
+        const email   = document.getElementById('email').value.trim();
+        const subject = document.getElementById('subject').value.trim();
+        const message = document.getElementById('message').value.trim();
+        const gdpr    = document.getElementById('gdpr').checked;
+
+        if (!name || !email || !subject || !message || !gdpr) {
+          errorEl.style.display = 'block';
+          return;
+        }
+
+        errorEl.style.display = 'none';
+        form.style.display = 'none';
+        confirmSection.style.display = 'flex';
+        requestAnimationFrame(() => confirmSection.classList.add('visible'));
+      });
+    }
+  </script>
+
+</body>
+</html>
